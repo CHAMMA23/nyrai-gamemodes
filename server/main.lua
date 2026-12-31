@@ -454,6 +454,8 @@ end)
 ---------------------------------------------------------------------------
 
 AddEventHandler('weaponDamageEvent', function(sender, data)
+    sender = tonumber(sender) -- FiveM passes the sender's net id as a string
+    if not sender then return end
     local instance = instances[instanceOf[sender] or -1]
     if not instance then return end
     local tune = config.damage[instance.mode]
