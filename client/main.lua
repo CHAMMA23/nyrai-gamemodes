@@ -118,7 +118,8 @@ end
 ---@param game ClientGamemodeState
 ---@return 'rifle' | 'pistol'
 local function getPrimaryHotbarIcon(game)
-    return (game.mode == 'wingman_ffa' or game.mode == 'car_fights_ffa') and 'pistol' or 'rifle'
+    return (game.mode == 'wingman_ffa' or game.mode == 'car_fights_ffa' or game.mode == 'pistol_ffa') and 'pistol'
+        or 'rifle'
 end
 
 ---@param game ClientGamemodeState
@@ -1515,7 +1516,8 @@ AddEventHandler('hopouts:itemBindPressed', function(itemName)
 
     local meta = currentGame.metadata
 
-    if itemName == 'rifle' then
+    -- Pistol modes: both the rifle (1) and pistol (2) binds equip the primary weapon.
+    if itemName == 'rifle' or (itemName == 'pistol' and getPrimaryHotbarIcon(currentGame) == 'pistol') then
         local primaryName = getPrimaryWeaponName(meta)
         if primaryName then
             local allowVehicle = currentGame.mode == 'car_fights_ffa'

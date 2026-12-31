@@ -20,10 +20,11 @@ return {
         },
         pistol_ffa = {
             title = 'PISTOL FFA',
-            desc = 'Free-for-all with pistols only. Everyone fights everyone in an open arena—most kills wins. Respawn and keep the pressure on.',
+            desc = 'Free-for-all with pistols only. Hopouts-style combat — pistol, melee, armour vests, med kits and blunts on your hotbar. Most kills wins.',
             tips = {
                 '- Use the pause menu to return to lobby at any time',
                 '- Pistols only; focus on accuracy and positioning over spray',
+                '- Use your hotbar: 4 vest (armour), 5 med kit (heal), 6 blunt (armour over time)',
                 '- Headshots deal more damage; land consecutive hits to finish your opponent',
                 '- Watch your back—enemies can come from any direction in FFA',
             },

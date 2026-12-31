@@ -1,6 +1,7 @@
 ---@type table<GameMode, boolean>
 local hopoutStyle = {
     rifle_ffa = true,
+    pistol_ffa = true,
     wingman_ffa = true,
     car_fights_ffa = true,
 }
