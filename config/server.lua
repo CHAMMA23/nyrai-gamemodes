@@ -10,7 +10,7 @@ return {
     reconnectGraceMsec = 90000,
     damage = {
         pistol_ffa = { body = 32, head = 200, interval = 85 },
-        rifle_ffa = { body = 28, head = 28, interval = 110 },
+        rifle_ffa = { body = 35, head = 45, interval = 110 },
         wingman_ffa = { body = 27, head = 200, interval = 300 },
         mosin_ffa = { body = 100, head = 200, interval = 900 },
         car_fights_ffa = { body = 27, head = 200, interval = 300 },
