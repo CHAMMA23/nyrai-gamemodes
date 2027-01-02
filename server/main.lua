@@ -77,21 +77,32 @@ local function primaryWeapon(instance, p)
     return config.modes[instance.mode]
 end
 
+-- The player's equipped locker skin for a base weapon (shop decides ownership), else the base.
+local function skinFor(src, name)
+    if GetResourceState('shop') ~= 'started' then return name end
+    local ok, resolved = pcall(function() return exports.shop:ResolveWeaponSkin(src, name) end)
+    return ok and type(resolved) == 'string' and resolved or name
+end
+
 local function clientMetadata(instance, p)
     if not gamemodeModes.isHopoutStyleMode(instance.mode) then return nil end
-    local primary = primaryWeapon(instance, p)
-    return { rifleName = primary, primaryName = primary, meleeName = MELEE, meleeNameHash = joaat(MELEE) }
+    -- giveLoadout runs first and records the skinned names the client must bind to.
+    local primary = p.primaryName or primaryWeapon(instance, p)
+    local melee = p.meleeName or MELEE
+    return { rifleName = primary, primaryName = primary, meleeName = melee, meleeNameHash = joaat(melee) }
 end
 
 local function giveLoadout(src, instance, p)
-    local primary = primaryWeapon(instance, p)
+    local primary = skinFor(src, primaryWeapon(instance, p))
+    local melee = skinFor(src, MELEE)
+    p.primaryName, p.meleeName = primary, melee
     local loadout = { [primary] = 250 }
     if gamemodeModes.isHopoutStyleMode(instance.mode) then
-        loadout[MELEE] = 1
+        loadout[melee] = 1
     elseif isGungame(instance.mode) then
         loadout[KNIFE] = 1
     else
-        loadout[MELEE], loadout[KNIFE] = 1, 1
+        loadout[melee], loadout[KNIFE] = 1, 1
     end
     core:RemoveAllWeapons(src)
     for weapon, ammo in pairs(loadout) do core:GiveWeapon(src, weapon, ammo) end
@@ -458,10 +469,11 @@ AddEventHandler('weaponDamageEvent', function(sender, data)
     if not sender then return end
     local instance = instances[instanceOf[sender] or -1]
     if not instance then return end
-    local tune = config.damage[instance.mode]
-    if not tune then return end -- native damage (gun game)
     local weapon = core:GetWeaponByHash(data.weaponType)
     if not weapon or weapon.type == 'melee' then return end
+    -- Gun game has no mode entry: scripted pistol/rifle damage, everything else native.
+    local tune = config.damage[instance.mode] or (config.damageByType or {})[weapon.type]
+    if not tune then return end
     CancelEvent()
     if instance.phase ~= 'live' then return end
 
